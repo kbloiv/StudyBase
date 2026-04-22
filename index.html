@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyBase — Portal do Estudante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-mark">StudyBase</div>
+    <div class="logo-sub">Portal do Estudante · IFPI</div>
+  </div>
+  <nav>
+    <div class="nav-section">
+      <div class="nav-section-label">Início</div>
+      <button class="nav-btn active" onclick="showPanel('home', this)">
+        <span class="icon">🏠</span> Dashboard
+      </button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Ferramentas</div>
+      <button class="nav-btn" onclick="showPanel('links', this)">
+        <span class="icon">🔗</span> Atalhos Rápidos
+      </button>
+      <button class="nav-btn" onclick="showPanel('notes', this)">
+        <span class="icon">📝</span> Anotações
+      </button>
+      <button class="nav-btn" onclick="showPanel('timer', this)">
+        <span class="icon">⏱️</span> Timer / Pomodoro
+      </button>
+      <button class="nav-btn" onclick="showPanel('tools', this)">
+        <span class="icon">🧰</span> Utilitários
+      </button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Estudo</div>
+      <button class="nav-btn" onclick="showPanel('methods', this)">
+        <span class="icon">🧠</span> Métodos de Estudo
+      </button>
+      <button class="nav-btn" onclick="showPanel('code', this)">
+        <span class="icon">💻</span> Referências de Código
+      </button>
+      <button class="nav-btn" onclick="showPanel('models', this)">
+        <span class="icon">📄</span> Modelos de Docs
+      </button>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="ifpi-badge">IFPI · Técnico em Informática<br>2.º Ano · 2026</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HOME -->
+  <div class="panel active" id="panel-home">
+    <div class="hero">
+      <div class="hero-title">Bem-vindo ao<br><span>StudyBase</span></div>
+      <div class="hero-sub">Seu portal integrado de estudo. Tudo que você precisa em um só lugar.</div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n">7</div><div class="stat-l">módulos</div></div>
+        <div class="stat"><div class="stat-n">40+</div><div class="stat-l">atalhos</div></div>
+        <div class="stat"><div class="stat-n">4</div><div class="stat-l">cheat sheets</div></div>
+      </div>
+    </div>
+    <div class="quick-cards">
+      <div class="quick-card" onclick="showPanel('notes', document.querySelector('[onclick*=notes]'))">
+        <div class="qc-icon">📝</div>
+        <div class="qc-label">Anotações</div>
+        <div class="qc-desc">Bloco de notas com salvamento automático</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('timer', document.querySelector('[onclick*=timer]'))">
+        <div class="qc-icon">⏱️</div>
+        <div class="qc-label">Pomodoro</div>
+        <div class="qc-desc">Cronômetro de foco e pausa</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('tools', document.querySelector('[onclick*=tools]'))">
+        <div class="qc-icon">🧰</div>
+        <div class="qc-label">Utilitários</div>
+        <div class="qc-desc">Calculadora, conversor e senhas</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('code', document.querySelector('[onclick*=code]'))">
+        <div class="qc-icon">💻</div>
+        <div class="qc-label">Cheat Sheets</div>
+        <div class="qc-desc">HTML, CSS, Python e Lógica</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="panel" id="panel-links">
+    <div class="page-header">
+      <div class="page-title">🔗 Atalhos Rápidos</div>
+      <div class="page-desc">Sites e plataformas organizados por categoria</div>
+    </div>
+    <div class="link-section">
+      <div class="link-section-title">🔍 Pesquisa & Dicionários</div>
+      <div class="link-grid">
+        <a href="https://www.perplexity.ai/" target="_blank" class="link-item"><span class="link-dot" style="background:#4f8ef7"></span>Perplexity Ai</a>
+        <a href="https://scholar.google.com" target="_blank" class="link-item"><span class="link-dot" style="background:#4f8ef7"></span>Google Scholar</a>
+        <a href="https://wikipedia.org" target="_blank" class="link-item"><span class="link-dot" style="background:#a78bfa"></span>Wikipedia</a>
+        <a href="https://dicio.com.br" target="_blank" class="link-item"><span class="link-dot" style="background:#34d399"></span>Dicio.com.br</a>
+        <a href="https://priberam.pt" target="_blank" class="link-item"><span class="link-dot" style="background:#34d399"></span>Priberam</a>
+        <a href="https://michaelis.uol.com.br" target="_blank" class="link-item"><span class="link-dot" style="background:#34d399"></span>Michaelis</a>
+      </div>
+    </div>
+    <div class="link-section">
+      <div class="link-section-title">🌐 Tradução</div>
+      <div class="link-grid">
+        <a href="https://translate.google.com" target="_blank" class="link-item"><span class="link-dot" style="background:#fb923c"></span>Google Tradutor</a>
+        <a href="https://deepl.com" target="_blank" class="link-item"><span class="link-dot" style="background:#fb923c"></span>DeepL</a>
+        <a href="https://linguee.com.br" target="_blank" class="link-item"><span class="link-dot" style="background:#fb923c"></span>Linguee</a>
+      </div>
+    </div>
+    <div class="link-section">
+      <div class="link-section-title">🎓 Plataformas de Estudo</div>
+      <div class="link-grid">
+        <a href="https://khanacademy.org" target="_blank" class="link-item"><span class="link-dot" style="background:#f472b6"></span>Khan Academy</a>
+        <a href="https://coursera.org" target="_blank" class="link-item"><span class="link-dot" style="background:#f472b6"></span>Coursera</a>
+        <a href="https://enem.inep.gov.br" target="_blank" class="link-item"><span class="link-dot" style="background:#f472b6"></span>ENEM</a>
+        <a href="https://qconcursos.com" target="_blank" class="link-item"><span class="link-dot" style="background:#f472b6"></span>QConcursos</a>
+        <a href="https://estudonauta.com" target="_blank" class="link-item"><span class="link-dot" style="background:#f472b6"></span>Estudonauta</a>
+        <a href="https://brainly.com.br" target="_blank" class="link-item"><span class="link-dot" style="background:#f472b6"></span>Brainly</a>
+      </div>
+    </div>
+    <div class="link-section">
+      <div class="link-section-title">💻 Programação</div>
+      <div class="link-grid">
+        <a href="https://developer.mozilla.org" target="_blank" class="link-item"><span class="link-dot" style="background:#60a5fa"></span>MDN Web Docs</a>
+        <a href="https://stackoverflow.com" target="_blank" class="link-item"><span class="link-dot" style="background:#60a5fa"></span>Stack Overflow</a>
+        <a href="https://github.com" target="_blank" class="link-item"><span class="link-dot" style="background:#60a5fa"></span>GitHub</a>
+        <a href="https://w3schools.com" target="_blank" class="link-item"><span class="link-dot" style="background:#60a5fa"></span>W3Schools</a>
+        <a href="https://replit.com" target="_blank" class="link-item"><span class="link-dot" style="background:#60a5fa"></span>Replit</a>
+        <a href="https://codepen.io" target="_blank" class="link-item"><span class="link-dot" style="background:#60a5fa"></span>CodePen</a>
+      </div>
+    </div>
+    <div class="link-section">
+      <div class="link-section-title">🛠️ Ferramentas Online</div>
+      <div class="link-grid">
+        <a href="https://www.unitconverters.net" target="_blank" class="link-item"><span class="link-dot" style="background:#fbbf24"></span>Conversor de Unidades</a>
+        <a href="https://smallpdf.com/pt" target="_blank" class="link-item"><span class="link-dot" style="background:#fbbf24"></span>SmallPDF</a>
+        <a href="https://canva.com" target="_blank" class="link-item"><span class="link-dot" style="background:#fbbf24"></span>Canva</a>
+        <a href="https://figma.com" target="_blank" class="link-item"><span class="link-dot" style="background:#fbbf24"></span>Figma</a>
+        <a href="https://regex101.com" target="_blank" class="link-item"><span class="link-dot" style="background:#fbbf24"></span>Regex101</a>
+        <a href="https://jsonlint.com" target="_blank" class="link-item"><span class="link-dot" style="background:#fbbf24"></span>JSON Lint</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="panel" id="panel-notes">
+    <div class="page-header">
+      <div class="page-title">📝 Anotações</div>
+      <div class="page-desc">Salvo automaticamente no seu navegador (localStorage)</div>
+    </div>
+    <div class="notes-layout">
+      <div class="notes-list">
+        <div class="notes-list-header">
+          <span class="notes-list-title">Notas</span>
+          <button class="btn-new-note" onclick="newNote()">+ Nova</button>
+        </div>
+        <div class="notes-items" id="notes-list"></div>
+      </div>
+      <div class="notes-editor">
+        <div class="notes-editor-header">
+          <input type="text" id="note-title-input" placeholder="Título da nota..." oninput="saveCurrentNote()">
+          <button class="btn-del" onclick="deleteNote()">🗑 Deletar</button>
+        </div>
+        <textarea id="note-body" placeholder="Escreva suas anotações aqui..." oninput="saveCurrentNote()"></textarea>
+        <div class="note-save-info" id="save-info">Comece digitando para salvar automaticamente</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="panel" id="panel-timer">
+    <div class="page-header">
+      <div class="page-title">⏱️ Timer / Pomodoro</div>
+      <div class="page-desc">Técnica Pomodoro: 25min de foco, 5min de pausa</div>
+    </div>
+    <div class="timer-center">
+      <div class="timer-modes">
+        <button class="timer-mode-btn active" id="mode-pomo" onclick="setMode('pomo')">🍅 Pomodoro</button>
+        <button class="timer-mode-btn" id="mode-short" onclick="setMode('short')">☕ Pausa curta</button>
+        <button class="timer-mode-btn" id="mode-long" onclick="setMode('long')">🌙 Pausa longa</button>
+        <button class="timer-mode-btn" id="mode-custom" onclick="setMode('custom')">⚙️ Personalizado</button>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-ring"></div>
+        <svg class="timer-ring-prog" viewBox="0 0 280 280">
+          <circle cx="140" cy="140" r="135" id="timer-circle"/>
+        </svg>
+        <div class="timer-display" id="timer-display">25:00</div>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn timer-btn-start" id="timer-start-btn" onclick="toggleTimer()">▶ Iniciar</button>
+        <button class="timer-btn timer-btn-reset" onclick="resetTimer()">↺ Reiniciar</button>
+      </div>
+      <div class="pomo-info">
+        <div class="pomo-info-item"><div class="pomo-info-n" id="pomo-count">0</div><div class="pomo-info-l">Pomodoros</div></div>
+        <div class="pomo-info-item"><div class="pomo-info-n" id="focus-time">0min</div><div class="pomo-info-l">Foco total</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="panel" id="panel-tools">
+    <div class="page-header">
+      <div class="page-title">🧰 Ferramentas Utilitárias</div>
+      <div class="page-desc">Calculadora, conversor de unidades e gerador de senhas</div>
+    </div>
+    <div class="tools-grid">
+      <!-- CALC -->
+      <div>
+        <div style="font-family:var(--display);font-weight:700;margin-bottom:12px;">🔢 Calculadora</div>
+        <div class="calc">
+          <div class="calc-display">
+            <div class="calc-expr" id="calc-expr"></div>
+            <div class="calc-result" id="calc-result">0</div>
+          </div>
+          <div class="calc-keys">
+            <button class="calc-key fn" onclick="calcKey('sin(')">sin</button>
+            <button class="calc-key fn" onclick="calcKey('cos(')">cos</button>
+            <button class="calc-key fn" onclick="calcKey('tan(')">tan</button>
+            <button class="calc-key fn" onclick="calcKey('Math.sqrt(')">√</button>
+            <button class="calc-key fn" onclick="calcKey('Math.log(')">log</button>
+            <button class="calc-key fn" onclick="calcKey('Math.PI')">π</button>
+            <button class="calc-key fn" onclick="calcKey('**')">xʸ</button>
+            <button class="calc-key clr" onclick="calcClear()">C</button>
+            <button class="calc-key op" onclick="calcKey('(')">(</button>
+            <button class="calc-key op" onclick="calcKey(')')">)</button>
+            <button class="calc-key op" onclick="calcKey('%')">%</button>
+            <button class="calc-key op" onclick="calcKey('/')">÷</button>
+            <button class="calc-key" onclick="calcKey('7')">7</button>
+            <button class="calc-key" onclick="calcKey('8')">8</button>
+            <button class="calc-key" onclick="calcKey('9')">9</button>
+            <button class="calc-key op" onclick="calcKey('*')">×</button>
+            <button class="calc-key" onclick="calcKey('4')">4</button>
+            <button class="calc-key" onclick="calcKey('5')">5</button>
+            <button class="calc-key" onclick="calcKey('6')">6</button>
+            <button class="calc-key op" onclick="calcKey('-')">−</button>
+            <button class="calc-key" onclick="calcKey('1')">1</button>
+            <button class="calc-key" onclick="calcKey('2')">2</button>
+            <button class="calc-key" onclick="calcKey('3')">3</button>
+            <button class="calc-key op" onclick="calcKey('+')">+</button>
+            <button class="calc-key zero" onclick="calcKey('0')">0</button>
+            <button class="calc-key" onclick="calcKey('.')">.</button>
+            <button class="calc-key eq" onclick="calcEqual()">=</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <!-- CONVERTER -->
+        <div style="font-family:var(--display);font-weight:700;margin-bottom:12px;">📐 Conversor de Unidades</div>
+        <div class="converter" style="margin-bottom:16px;">
+          <div class="conv-tabs">
+            <button class="conv-tab active" onclick="setConvType('length', this)">Comprimento</button>
+            <button class="conv-tab" onclick="setConvType('weight', this)">Massa</button>
+            <button class="conv-tab" onclick="setConvType('temp', this)">Temperatura</button>
+            <button class="conv-tab" onclick="setConvType('area', this)">Área</button>
+          </div>
+          <div class="conv-row">
+            <input class="conv-input" type="number" id="conv-in" placeholder="Valor" oninput="doConvert()">
+            <select class="conv-select" id="conv-from" onchange="doConvert()"></select>
+          </div>
+          <div style="text-align:center;margin-bottom:12px;color:var(--muted);font-size:1.2rem;">↓</div>
+          <div class="conv-row">
+            <div class="conv-result" id="conv-out">—</div>
+            <select class="conv-select" id="conv-to" onchange="doConvert()"></select>
+          </div>
+        </div>
+        <!-- PASSGEN -->
+        <div style="font-family:var(--display);font-weight:700;margin-bottom:12px;">🔑 Gerador de Senhas</div>
+        <div class="passgen">
+          <div class="pass-output" id="pass-out" onclick="copyPass()" title="Clique para copiar">Clique em Gerar</div>
+          <div class="pass-len">
+            <label>Tamanho:</label>
+            <input type="range" id="pass-len" min="8" max="32" value="16" oninput="document.getElementById('pass-len-val').textContent=this.value">
+            <span id="pass-len-val">16</span>
+          </div>
+          <div class="pass-options">
+            <label class="pass-opt"><input type="checkbox" id="p-upper" checked> Maiúsculas</label>
+            <label class="pass-opt"><input type="checkbox" id="p-lower" checked> Minúsculas</label>
+            <label class="pass-opt"><input type="checkbox" id="p-num" checked> Números</label>
+            <label class="pass-opt"><input type="checkbox" id="p-sym"> Símbolos</label>
+          </div>
+          <button class="btn-gen" onclick="genPassword()">🔑 Gerar Senha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METHODS -->
+  <div class="panel" id="panel-methods">
+    <div class="page-header">
+      <div class="page-title">🧠 Métodos de Estudo</div>
+      <div class="page-desc">Técnicas comprovadas para aprender com mais eficiência</div>
+    </div>
+    <div class="method-cards">
+      <div class="method-card">
+        <div class="method-icon">🍅</div>
+        <div class="method-title">Técnica Pomodoro</div>
+        <div class="method-desc">Divide o estudo em blocos de 25 minutos com pausas curtas. Aumenta o foco e reduz a procrastinação.</div>
+        <div class="method-steps">
+          <div class="method-step"><div class="step-n">1</div><span>Escolha uma tarefa</span></div>
+          <div class="method-step"><div class="step-n">2</div><span>Estude por 25 minutos sem interrupções</span></div>
+          <div class="method-step"><div class="step-n">3</div><span>Faça uma pausa de 5 minutos</span></div>
+          <div class="method-step"><div class="step-n">4</div><span>A cada 4 pomodoros, faça uma pausa longa (15-30min)</span></div>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">📅</div>
+        <div class="method-title">Revisão Espaçada</div>
+        <div class="method-desc">Revise o conteúdo em intervalos crescentes para fixar na memória de longo prazo.</div>
+        <div class="method-steps">
+          <div class="method-step"><div class="step-n">1</div><span>Estude o conteúdo hoje</span></div>
+          <div class="method-step"><div class="step-n">2</div><span>Revise em 1 dia</span></div>
+          <div class="method-step"><div class="step-n">3</div><span>Revise em 1 semana</span></div>
+          <div class="method-step"><div class="step-n">4</div><span>Revise em 1 mês e depois quando necessário</span></div>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">🗺️</div>
+        <div class="method-title">Mapa Mental</div>
+        <div class="method-desc">Organiza ideias visualmente, partindo de um conceito central e ramificando subtópicos.</div>
+        <div class="method-steps">
+          <div class="method-step"><div class="step-n">1</div><span>Escreva o tema central no meio</span></div>
+          <div class="method-step"><div class="step-n">2</div><span>Crie ramos com os subtópicos principais</span></div>
+          <div class="method-step"><div class="step-n">3</div><span>Adicione detalhes em ramos menores</span></div>
+          <div class="method-step"><div class="step-n">4</div><span>Use cores e símbolos para memorização visual</span></div>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">🏫</div>
+        <div class="method-title">Técnica Feynman</div>
+        <div class="method-desc">Aprenda ensinando. Se você consegue explicar de forma simples, você entendeu de verdade.</div>
+        <div class="method-steps">
+          <div class="method-step"><div class="step-n">1</div><span>Estude o conceito normalmente</span></div>
+          <div class="method-step"><div class="step-n">2</div><span>Explique como se estivesse ensinando uma criança</span></div>
+          <div class="method-step"><div class="step-n">3</div><span>Identifique onde você travou ou simplificou demais</span></div>
+          <div class="method-step"><div class="step-n">4</div><span>Volte ao material e estude as lacunas identificadas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CODE -->
+  <div class="panel" id="panel-code">
+    <div class="page-header">
+      <div class="page-title">💻 Referências de Código</div>
+      <div class="page-desc">Cheat sheets com exemplos práticos e copiáveis</div>
+    </div>
+    <div class="cheat-tabs">
+      <button class="cheat-tab active" onclick="setCheat('html', this)">HTML</button>
+      <button class="cheat-tab" onclick="setCheat('css', this)">CSS</button>
+      <button class="cheat-tab" onclick="setCheat('python', this)">Python</button>
+      <button class="cheat-tab" onclick="setCheat('logic', this)">Lógica JS</button>
+    </div>
+
+    <div class="cheat-panel active" id="cheat-html">
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Estrutura básica</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code">&lt;<span class="tag">!DOCTYPE</span> <span class="attr">html</span>&gt;
+&lt;<span class="tag">html</span> <span class="attr">lang</span>=<span class="val">"pt-BR"</span>&gt;
+  &lt;<span class="tag">head</span>&gt;
+    &lt;<span class="tag">meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span>&gt;
+    &lt;<span class="tag">title</span>&gt;Título&lt;/<span class="tag">title</span>&gt;
+  &lt;/<span class="tag">head</span>&gt;
+  &lt;<span class="tag">body</span>&gt;
+    &lt;<span class="tag">h1</span>&gt;Olá, mundo!&lt;/<span class="tag">h1</span>&gt;
+  &lt;/<span class="tag">body</span>&gt;
+&lt;/<span class="tag">html</span>&gt;</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Semântica HTML5</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code">&lt;<span class="tag">header</span>&gt; Cabeçalho &lt;/<span class="tag">header</span>&gt;
+&lt;<span class="tag">nav</span>&gt; Navegação &lt;/<span class="tag">nav</span>&gt;
+&lt;<span class="tag">main</span>&gt;
+  &lt;<span class="tag">section</span>&gt; Seção &lt;/<span class="tag">section</span>&gt;
+  &lt;<span class="tag">article</span>&gt; Artigo &lt;/<span class="tag">article</span>&gt;
+  &lt;<span class="tag">aside</span>&gt; Lateral &lt;/<span class="tag">aside</span>&gt;
+&lt;/<span class="tag">main</span>&gt;
+&lt;<span class="tag">footer</span>&gt; Rodapé &lt;/<span class="tag">footer</span>&gt;</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Formulário</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code">&lt;<span class="tag">form</span> <span class="attr">action</span>=<span class="val">"/enviar"</span>&gt;
+  &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="val">"text"</span>
+         <span class="attr">placeholder</span>=<span class="val">"Nome"</span>&gt;
+  &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="val">"email"</span>
+         <span class="attr">placeholder</span>=<span class="val">"E-mail"</span>&gt;
+  &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="val">"submit"</span>&gt;
+    Enviar
+  &lt;/<span class="tag">button</span>&gt;
+&lt;/<span class="tag">form</span>&gt;</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Listas e Links</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="cm"><!-- Lista não ordenada --></span>
+&lt;<span class="tag">ul</span>&gt;
+  &lt;<span class="tag">li</span>&gt;Item 1&lt;/<span class="tag">li</span>&gt;
+  &lt;<span class="tag">li</span>&gt;Item 2&lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;
+<span class="cm"><!-- Link --></span>
+&lt;<span class="tag">a</span> <span class="attr">href</span>=<span class="val">"https://..."</span>
+   <span class="attr">target</span>=<span class="val">"_blank"</span>&gt;
+  Texto do link
+&lt;/<span class="tag">a</span>&gt;</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="cheat-panel" id="cheat-css">
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Flexbox</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="fn">.container</span> {
+  <span class="attr">display</span>: <span class="val">flex</span>;
+  <span class="attr">justify-content</span>: <span class="val">center</span>;
+  <span class="attr">align-items</span>: <span class="val">center</span>;
+  <span class="attr">flex-wrap</span>: <span class="val">wrap</span>;
+  <span class="attr">gap</span>: <span class="val">16px</span>;
+}
+<span class="fn">.item</span> {
+  <span class="attr">flex</span>: <span class="val">1 1 200px</span>;
+}</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Grid Layout</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="fn">.grid</span> {
+  <span class="attr">display</span>: <span class="val">grid</span>;
+  <span class="attr">grid-template-columns</span>:
+    <span class="fn">repeat</span>(<span class="val">3</span>, <span class="val">1fr</span>);
+  <span class="attr">gap</span>: <span class="val">20px</span>;
+}
+<span class="cm">/* Responsivo */</span>
+<span class="fn">@media</span> (<span class="attr">max-width</span>: <span class="val">600px</span>) {
+  <span class="fn">.grid</span> { <span class="attr">grid-template-columns</span>: <span class="val">1fr</span>; }
+}</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Variáveis CSS</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="fn">:root</span> {
+  <span class="attr">--cor-primaria</span>: <span class="val">#4f8ef7</span>;
+  <span class="attr">--fonte-base</span>: <span class="val">1rem</span>;
+  <span class="attr">--raio</span>: <span class="val">8px</span>;
+}
+<span class="fn">.botao</span> {
+  <span class="attr">background</span>: <span class="fn">var</span>(<span class="val">--cor-primaria</span>);
+  <span class="attr">border-radius</span>: <span class="fn">var</span>(<span class="val">--raio</span>);
+}</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Animação</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="fn">@keyframes</span> aparecer {
+  <span class="attr">from</span> { <span class="attr">opacity</span>: <span class="val">0</span>; <span class="attr">transform</span>: <span class="fn">translateY</span>(<span class="val">20px</span>); }
+  <span class="attr">to</span>   { <span class="attr">opacity</span>: <span class="val">1</span>; <span class="attr">transform</span>: <span class="fn">translateY</span>(<span class="val">0</span>); }
+}
+<span class="fn">.elemento</span> {
+  <span class="attr">animation</span>: aparecer <span class="val">0.5s</span> ease;
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="cheat-panel" id="cheat-python">
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Tipos e Variáveis</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="cm"># Tipos básicos</span>
+nome = <span class="str">"Python"</span>    <span class="cm"># str</span>
+versao = <span class="num">3.12</span>     <span class="cm"># float</span>
+ativo = <span class="kw">True</span>       <span class="cm"># bool</span>
+lista = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>] <span class="cm"># list</span>
+tupla = (<span class="num">1</span>, <span class="num">2</span>)    <span class="cm"># tuple</span>
+dicio = {<span class="str">"a"</span>: <span class="num">1</span>}  <span class="cm"># dict</span></pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Estruturas de Controle</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="cm"># Condicional</span>
+<span class="kw">if</span> x > <span class="num">0</span>:
+    <span class="fn">print</span>(<span class="str">"positivo"</span>)
+<span class="kw">elif</span> x == <span class="num">0</span>:
+    <span class="fn">print</span>(<span class="str">"zero"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"negativo"</span>)
+<span class="cm"># Loop</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(i)</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Funções</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="kw">def</span> <span class="fn">somar</span>(a, b):
+    <span class="kw">return</span> a + b
+
+<span class="cm"># Com valor padrão</span>
+<span class="kw">def</span> <span class="fn">saudar</span>(nome=<span class="str">"Mundo"</span>):
+    <span class="kw">return</span> <span class="fn">f</span><span class="str">"Olá, {nome}!"</span>
+
+<span class="cm"># Lambda</span>
+dobro = <span class="kw">lambda</span> x: x * <span class="num">2</span>
+<span class="fn">print</span>(<span class="fn">somar</span>(<span class="num">3</span>, <span class="num">4</span>))  <span class="cm"># 7</span></pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">List Comprehension</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="cm"># Quadrados de 0 a 9</span>
+quadrados = [x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>)]
+
+<span class="cm"># Com condição</span>
+pares = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20</span>)
+         <span class="kw">if</span> x % <span class="num">2</span> == <span class="num">0</span>]
+
+<span class="cm"># Dict comprehension</span>
+quadrado = {x: x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>)}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="cheat-panel" id="cheat-logic">
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Variáveis e Tipos JS</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="kw">let</span> nome = <span class="str">"estudante"</span>;  <span class="cm">// mutável</span>
+<span class="kw">const</span> PI = <span class="num">3.14</span>;         <span class="cm">// constante</span>
+<span class="kw">var</span> legado = <span class="str">"evite"</span>;    <span class="cm">// escopo global</span>
+
+<span class="cm">// Template literal</span>
+<span class="kw">const</span> msg = <span class="str">`Olá, ${nome}!`</span>;
+
+<span class="cm">// Tipos</span>
+<span class="kw">typeof</span> <span class="str">"texto"</span>   <span class="cm">// "string"</span>
+<span class="kw">typeof</span> <span class="num">42</span>       <span class="cm">// "number"</span>
+<span class="kw">typeof</span> <span class="kw">true</span>     <span class="cm">// "boolean"</span></pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Arrays e Objetos</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="kw">const</span> arr = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];
+arr.<span class="fn">push</span>(<span class="num">4</span>);         <span class="cm">// adiciona</span>
+arr.<span class="fn">pop</span>();           <span class="cm">// remove último</span>
+arr.<span class="fn">map</span>(x => x*<span class="num">2</span>); <span class="cm">// transforma</span>
+arr.<span class="fn">filter</span>(x => x><span class="num">1</span>);
+
+<span class="kw">const</span> obj = {
+  nome: <span class="str">"Carlos"</span>,
+  idade: <span class="num">16</span>,
+  <span class="fn">saudar</span>() { <span class="kw">return</span> <span class="str">`Oi`</span>; }
+};</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">Funções e Arrow</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="cm">// Função tradicional</span>
+<span class="kw">function</span> <span class="fn">somar</span>(a, b) {
+  <span class="kw">return</span> a + b;
+}
+<span class="cm">// Arrow function</span>
+<span class="kw">const</span> <span class="fn">mult</span> = (a, b) => a * b;
+
+<span class="cm">// Desestruturação</span>
+<span class="kw">const</span> { nome, idade } = aluno;
+<span class="kw">const</span> [primeiro, ...resto] = arr;</pre>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-card-header"><span class="cheat-card-title">DOM Manipulation</span><button class="btn-copy" onclick="copyCode(this)">copiar</button></div>
+          <pre class="cheat-code"><span class="cm">// Selecionar</span>
+<span class="kw">const</span> el = document.<span class="fn">querySelector</span>(<span class="str">"#id"</span>);
+<span class="kw">const</span> els = document.<span class="fn">querySelectorAll</span>(<span class="str">".cls"</span>);
+
+<span class="cm">// Modificar</span>
+el.textContent = <span class="str">"Novo texto"</span>;
+el.style.color = <span class="str">"blue"</span>;
+el.classList.<span class="fn">add</span>(<span class="str">"ativo"</span>);
+
+<span class="cm">// Evento</span>
+el.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () => {
+  <span class="fn">alert</span>(<span class="str">"clicou!"</span>);
+});</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODELS -->
+  <div class="panel" id="panel-models">
+    <div class="page-header">
+      <div class="page-title">📄 Modelos de Documentos</div>
+      <div class="page-desc">Templates prontos para trabalhos acadêmicos</div>
+    </div>
+    <div class="models-grid">
+      <div class="model-card" onclick="openModel('relatorio')">
+        <div class="model-icon">📋</div>
+        <div class="model-title">Relatório Técnico</div>
+        <div class="model-desc">Estrutura completa para relatórios de projetos e experimentos técnicos.</div>
+        <span class="model-tag">.docx / .pdf</span>
+      </div>
+      <div class="model-card" onclick="openModel('fichamento')">
+        <div class="model-icon">📚</div>
+        <div class="model-title">Fichamento</div>
+        <div class="model-desc">Modelo para fichamento bibliográfico de livros, artigos e capítulos.</div>
+        <span class="model-tag">ABNT</span>
+      </div>
+      <div class="model-card" onclick="openModel('resenha')">
+        <div class="model-icon">✍️</div>
+        <div class="model-title">Resenha Crítica</div>
+        <div class="model-desc">Estrutura para análise e avaliação crítica de obras e textos acadêmicos.</div>
+        <span class="model-tag">ABNT</span>
+      </div>
+      <div class="model-card" onclick="openModel('slides')">
+        <div class="model-icon">🖼️</div>
+        <div class="model-title">Roteiro de Slides</div>
+        <div class="model-desc">Organização de conteúdo para apresentações em PowerPoint ou similares.</div>
+        <span class="model-tag">template</span>
+      </div>
+      <div class="model-card" onclick="openModel('plano')">
+        <div class="model-icon">🗓️</div>
+        <div class="model-title">Plano de Estudo</div>
+        <div class="model-desc">Tabela semanal para organizar seus estudos por disciplina e horário.</div>
+        <span class="model-tag">organização</span>
+      </div>
+      <div class="model-card" onclick="openModel('ata')">
+        <div class="model-icon">📎</div>
+        <div class="model-title">Ata de Reunião</div>
+        <div class="model-desc">Registro formal de reuniões de grupo com pautas e decisões.</div>
+        <span class="model-tag">grupo</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MOBILE TOGGLE -->
+<button class="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
